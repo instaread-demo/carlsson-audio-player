@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything you need to know about Philadelphia's stunning Leo Carlsson offer sheet | PuckPedia</title>
+<style>
+  :root {
+    --red: #e8112d;
+    --navy: #0d1b2a;
+    --ink: #16212e;
+    --link: #14314f;
+    --gray: #8a97a3;
+    --line: #e3e7ea;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: #f4f5f6; color: var(--ink); }
+
+  .topnav {
+    background: #10161f; color: #fff; display: flex; align-items: center;
+    padding: 0 24px; height: 52px; gap: 22px; font-family: var(--mono);
+    font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  }
+  .logo { font-family: var(--sans); font-style: italic; font-weight: 900; font-size: 20px; letter-spacing: -0.5px; }
+  .logo em { color: var(--red); font-style: italic; }
+  .topnav a { color: #fff; text-decoration: none; white-space: nowrap; }
+  .topnav a.red { color: var(--red); }
+  .topnav .spacer { flex: 1; }
+  .btn-signup { background: #3c4654; padding: 8px 14px; border-radius: 3px; }
+
+  .newsnav { background: #fff; border-bottom: 1px solid var(--line); display: flex; gap: 30px; padding: 14px 24px; font-family: var(--mono); font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: #5b6874; }
+  .newsnav b { color: var(--ink); }
+
+  .article { max-width: 800px; margin: 0 auto; background: #fff; padding: 34px 30px 60px; }
+  .back { font-size: 13.5px; color: var(--link); font-weight: 700; text-decoration: none; }
+  h1 { font-size: 31px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.22; margin: 16px 0 24px; color: #12233b; }
+
+  .photo { border: 1.5px dashed #c9d1d8; border-radius: 3px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #9aa5af; font-size: 13.5px; background: #fafbfb; }
+  .photo .ic { font-size: 26px; }
+  .photo small { font-size: 12px; text-decoration: underline; }
+  .credit { font-size: 11.5px; color: #9aa5af; font-style: italic; margin: 8px 0 16px; }
+  .byline { font-size: 14px; margin-bottom: 20px; }
+  .byline b { font-weight: 800; text-decoration: underline; }
+  .byline span { color: #8a97a3; }
+
+  /* ── Audio player ────────────────────── */
+  .pcard { border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: stretch; margin-bottom: 30px; overflow: hidden; }
+  .player { display: flex; align-items: center; gap: 18px; padding: 16px 18px; flex: 1; min-width: 0; }
+  .play-btn { width: 52px; height: 52px; border-radius: 50%; background: var(--red); border: none; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: transform .12s ease, background .12s ease; }
+  .play-btn:hover { transform: scale(1.06); background: #c90e26; }
+  .play-btn svg { width: 20px; height: 20px; fill: #fff; }
+  .play-btn.loading { opacity: .55; cursor: wait; }
+  .p-body { flex: 1; min-width: 0; }
+  .p-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .p-kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: var(--red); }
+  .p-status { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: #5b6874; white-space: nowrap; }
+  .p-status .sec { color: var(--ink); font-weight: 700; }
+  .p-rate { margin-left: 10px; font-family: var(--mono); font-size: 11px; font-weight: 800; border: 1px solid var(--line); background: #fff; border-radius: 3px; padding: 2px 7px; cursor: pointer; color: #5b6874; }
+  .p-rate:hover { border-color: #b9c2ca; color: var(--ink); }
+  .wave-strip { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 8px; }
+  .wave-strip canvas { display: block; height: 34px; cursor: pointer; }
+  .sec-labels { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .sec-labels span { font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: .05em; color: #9aa5af; cursor: pointer; white-space: nowrap; }
+  .sec-labels span.active { color: var(--red); }
+  .sec-labels span:hover { color: var(--ink); }
+  .p-error { font-size: 12.5px; color: var(--red); padding: 0 18px 10px; display: none; }
+  .ad-slot { width: 170px; background: #000; color: #fff; flex-shrink: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .ad-slot .pb { position: absolute; top: 7px; left: 9px; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: #9aa5af; }
+  .ad-slot .tag { position: absolute; top: 7px; right: 9px; font-family: var(--mono); font-size: 8px; border: 1px solid #444; padding: 1px 4px; color: #9aa5af; }
+  .ad-slot .swoosh { width: 56px; height: 24px; margin-top: 12px; }
+  .ad-slot .brand { font-weight: 900; font-size: 13px; letter-spacing: .04em; font-family: "Futura", "Helvetica Neue", Arial, sans-serif; }
+  @media (max-width: 640px){ .ad-slot { display: none; } }
+
+  /* ── Article body ────────────────────── */
+  .article p { font-size: 15.5px; line-height: 1.62; margin-bottom: 18px; color: #23303d; }
+  .article h2 { font-size: 19px; font-weight: 800; color: #12233b; margin: 34px 0 14px; }
+  .article a.l { color: inherit; font-weight: 700; text-decoration: underline; }
+  .pointer { font-weight: 700; }
+  .adbox { border: 1px solid var(--line); border-radius: 3px; min-height: 90px; padding: 12px 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: #b3bcc4; margin: 26px 0; }
+  .shot { border: 1.5px dashed #c9d1d8; border-radius: 3px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #9aa5af; font-size: 13px; background: #fafbfb; margin: 26px 0; }
+  .shot small { font-size: 11.5px; text-decoration: underline; }
+  .cta { background: #eef1f3; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; margin-top: 44px; }
+  .cta p { margin: 0; font-weight: 700; font-size: 14.5px; }
+  .cta a { background: var(--navy); color: #fff; font-family: var(--mono); font-size: 11.5px; font-weight: 800; letter-spacing: .05em; padding: 12px 18px; border-radius: 4px; text-decoration: none; }
+  .cta a em { color: var(--red); font-style: normal; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo">PUCK<em>PEDIA</em></div>
+  <a href="#">TEAMS ▾</a><a href="#">PLAYERS ▾</a><a href="#">LINEUPS</a>
+  <a href="#">SCOUTING ▾</a><a href="#">AGENTS</a><a href="#">DRAFT</a>
+  <a href="#">CAPOLOGY</a><a href="#">NEWS ▾</a><a href="#">COOLBET</a>
+  <a href="#" class="red">PUCKGM</a>
+  <div class="spacer"></div>
+  <a href="#">LOG IN</a><a href="#" class="btn-signup">SIGN UP</a>
+</nav>
+
+<div class="newsnav">
+  <b>▦ NEWS</b><span>≋ TRANSACTIONS</span><span>✎ SIGNINGS</span><span>⇄ TRADES</span>
+  <span>✚ INJURIES</span><span>↓ WAIVERS</span><span>𝕏 TWITTER</span>
+</div>
+
+<article class="article">
+  <a class="back" href="#">‹ Back to News</a>
+  <h1>Everything you need to know about Philadelphia's stunning Leo Carlsson offer sheet</h1>
+
+  <div class="photo"><div class="ic">🖼</div>Drop article photo<small>or browse files</small></div>
+  <div class="credit">© Stephen R. Sylvanie-Imagn Images</div>
+  <div class="byline">By <b>Mike from PuckPedia</b> <span>· July 3, 2026</span></div>
+
+  <!-- ── LISTEN TO THIS STORY ─────────────────────── -->
+  <div class="pcard">
+    <div class="player">
+      <button class="play-btn loading" id="playBtn" aria-label="Listen to this story">
+        <svg id="iconPlay" viewBox="0 0 24 24" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="iconPause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="p-body">
+        <div class="p-head">
+          <span class="p-kicker">LISTEN TO THIS STORY</span>
+          <span class="p-status"><span class="sec" id="secName">LOADING…</span> · <span id="tCur">0:00</span> / <span id="tTot">–:––</span></span>
+          <button class="p-rate" id="rateBtn" title="Playback speed">1×</button>
+        </div>
+        <div class="wave-strip" id="waveStrip"></div>
+        <div class="sec-labels" id="secLabels"></div>
+      </div>
+    </div>
+    <div class="ad-slot">
+      <div class="pb">POWERED BY</div><div class="tag">AD</div>
+      <svg class="swoosh" viewBox="0 0 24 24" aria-label="Nike"><path fill="#fff" d="M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 0 0-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z"/></svg>
+      <div class="brand">JUST DO IT.</div>
+    </div>
+  </div>
+  <div class="p-error" id="pError"></div>
+
+  <p>The hockey world is buzzing after the <a class="l" href="#">Philadelphia Flyers</a> signed <a class="l" href="#">Anaheim Ducks</a> restricted free agent forward <a class="l" href="#">Leo Carlsson</a> to a <a class="l" href="#">five-year, $90 million offer sheet</a>.</p>
+  <p>The $18 million AAV on the deal guarantees Carlsson will become the league's highest-paid player, for the moment. What's up in the air is who will be on the hook for the $90 million: Philadelphia or Anaheim.</p>
+  <p>Plucked from PuckPedia's <a class="l" href="#">Capology pages</a>, here's a primer on <a class="l" href="#">offer sheets</a> and what it means now for Carlsson, the Flyers and the Ducks…</p>
+  <p class="pointer">☞ OFFSEASON SPECIAL: <a class="l" href="#">30% OFF PuckPedia+ Bundle</a></p>
+
+  <h2>What is an offer sheet?</h2>
+  <p>An offer sheet is a contract offered to a <a class="l" href="#">restricted free agent (RFA)</a> by a team other than the player's current team. If the player signs the offer sheet, their original team — in this case Anaheim — has the right to match the terms or receive compensation in the form of draft picks.</p>
+
+  <div class="adbox">ADVERTISEMENT</div>
+
+  <h2>Compensation Requirements</h2>
+  <p>If the original team (Anaheim) does not match the offer sheet, their draft pick compensation is based on the annual average value (AAV) of the new contract. Higher-value contracts result in greater compensation.</p>
+  <p>In Carlsson's case, the $18 million AAV he signed for is well north of the top AAV bracket of $11,939,167. As a result, if Anaheim declines to match the offer, their compensation would be four Philadelphia first-round picks in the next five drafts. Since Philadelphia owns their first-rounders in each of the next four drafts, those picks would go to Anaheim. Teams have no discretion on which years' picks to use.</p>
+
+  <div class="shot">🖼 Compensation table screenshot<small>or browse files</small></div>
+
+  <h2>Matching Period</h2>
+  <p>After an offer sheet is signed, <b>the player's current team has seven days</b> to decide whether to match the offer or accept draft pick compensation.</p>
+  <p class="pointer">☞ SIGNING SEASON: <a class="l" href="#">Free Agency Tracker</a></p>
+
+  <h2>Compensation Draft Pick Rules</h2>
+  <p><b>Teams must use their own original draft picks</b> as offer sheet compensation — they cannot use picks acquired from other teams. If multiple picks from the same round are owed, teams are granted extra years to fulfill the requirement (e.g., owing two picks from the same round gives the team three drafts to deliver them).</p>
+  <p><a class="l" href="#">Check out the Offer Sheet Tracker</a> to review which teams currently meet the necessary compensation ranges.</p>
+
+  <h2>If Anaheim Matches…</h2>
+  <p>Adding Carlsson's $18 million cap hit for 2026-27 would leave the Ducks with $17 million in projected cap space and 20 players signed to their 23-player active roster. At face value, that looks like plenty of cash for three players, but one of them — fellow RFA forward <a class="l" href="#">Cutter Gauthier</a> — is still without a contract for next season. It's worth noting, however, that as a 10.2(c) player, Gauthier is NOT offer sheet eligible.</p>
+  <p>As for Philadelphia, absent Carlsson on their books next season, they'd be sitting on a whopping $29 million in projected space, all those first-round picks, and perhaps a hole still burning in ownership's pocket.</p>
+
+  <h2>If Anaheim Declines…</h2>
+  <p>The Ducks would be left with $35 million in cap space, four Philadelphia first-round picks and a 6-foot-3, 210-pound hole at their No. 1 centre position.</p>
+  <p>With Carlsson's $18 million cap hit on Philadelphia's cap sheet, the Flyers would <b>still have $11 million in projected cap space</b> this season, with just one open roster spot.</p>
+
+  <div class="cta">
+    <p>Support PuckPedia and enjoy ad-free browsing.</p>
+    <a href="#">GET PUCKPEDIA<em>+</em></a>
+  </div>
+</article>
+
+<script>
+(() => {
+  const SECTIONS = [
+    { label: 'THE DEAL',              file: 'audio/01-the-deal' },
+    { label: 'WHAT IS AN OFFER SHEET',file: 'audio/02-what-is-an-offer-sheet' },
+    { label: 'COMPENSATION',          file: 'audio/03-compensation' },
+    { label: 'MATCHING PERIOD',       file: 'audio/04-matching-period' },
+    { label: 'IF ANAHEIM MATCHES',    file: 'audio/05-if-anaheim-matches' },
+    { label: 'IF ANAHEIM DECLINES',   file: 'audio/06-if-anaheim-declines' },
+  ];
+  const RATES = [1, 1.25, 1.5, 2];
+  const BAR_W = 3, GAP = 2, WAVE_H = 34;
+
+  const playBtn = document.getElementById('playBtn');
+  const iconPlay = document.getElementById('iconPlay');
+  const iconPause = document.getElementById('iconPause');
+  const waveStrip = document.getElementById('waveStrip');
+  const secLabels = document.getElementById('secLabels');
+  const secName = document.getElementById('secName');
+  const tCur = document.getElementById('tCur');
+  const tTot = document.getElementById('tTot');
+  const rateBtn = document.getElementById('rateBtn');
+  const pError = document.getElementById('pError');
+
+  let ctx = null, buffer = null, source = null;
+  let sections = [], total = 0, playing = false;
+  let startedAt = 0, offset = 0, rateIdx = 0, ready = false;
+
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const rate = () => RATES[rateIdx];
+  const pos = () => playing ? Math.min(total, offset + (ctx.currentTime - startedAt) * rate()) : offset;
+
+  async function load() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    window.__ppAudio = ctx; // debug handle
+    const decoded = [];
+    for (const s of SECTIONS) {
+      let res = await fetch(s.file + '.wav');
+      if (!res.ok) res = await fetch(s.file + '.mp3');
+      if (!res.ok) throw new Error(`${s.file}: HTTP ${res.status}`);
+      decoded.push(await ctx.decodeAudioData(await res.arrayBuffer()));
+    }
+    const sr = decoded[0].sampleRate;
+    const chs = decoded[0].numberOfChannels;
+    const totalLen = decoded.reduce((n, b) => n + b.length, 0);
+    buffer = ctx.createBuffer(chs, totalLen, sr);
+    let cursor = 0, t = 0;
+    decoded.forEach((b, i) => {
+      for (let c = 0; c < chs; c++) buffer.getChannelData(c).set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)), cursor);
+      sections.push({ label: SECTIONS[i].label, start: t, dur: b.duration, peaks: peaksOf(b) });
+      cursor += b.length; t += b.duration;
+    });
+    total = buffer.duration;
+    tTot.textContent = fmt(total);
+    buildWave();
+    ready = true;
+    playBtn.classList.remove('loading');
+    render();
+  }
+
+  function peaksOf(buf) {
+    const nBars = Math.max(8, Math.round(buf.duration / 3.1));
+    const data = buf.getChannelData(0);
+    const per = Math.floor(data.length / nBars);
+    const peaks = [];
+    for (let i = 0; i < nBars; i++) {
+      let sum = 0;
+      for (let j = i * per; j < (i + 1) * per; j += 40) sum += data[j] * data[j];
+      peaks.push(Math.sqrt(sum / (per / 40)));
+    }
+    const max = Math.max(...peaks, 1e-6);
+    return peaks.map(p => Math.max(0.14, Math.pow(p / max, 0.72)));
+  }
+
+  function buildWave() {
+    const dpr = window.devicePixelRatio || 1;
+    sections.forEach(s => {
+      const cv = document.createElement('canvas');
+      const wCss = s.peaks.length * (BAR_W + GAP) - GAP;
+      cv.width = wCss * dpr; cv.height = WAVE_H * dpr;
+      cv.style.width = wCss + 'px';
+      waveStrip.appendChild(cv);
+      const lb = document.createElement('span');
+      lb.textContent = s.label;
+      secLabels.appendChild(lb);
+      s.canvas = cv; s.labelEl = lb;
+      cv.addEventListener('click', e => {
+        const r = cv.getBoundingClientRect();
+        seek(s.start + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * s.dur);
+      });
+      lb.addEventListener('click', () => seek(s.start));
+    });
+  }
+
+  function drawWave(p) {
+    const dpr = window.devicePixelRatio || 1;
+    sections.forEach(s => {
+      const g = s.canvas.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, s.canvas.width, s.canvas.height);
+      const played = (p - s.start) / s.dur;
+      s.peaks.forEach((pk, i) => {
+        const frac = (i + 0.5) / s.peaks.length;
+        g.fillStyle = frac <= played ? '#e8112d' : '#d5dbe0';
+        const h = Math.round(pk * WAVE_H);
+        g.fillRect(i * (BAR_W + GAP), WAVE_H - h, BAR_W, h);
+      });
+      s.labelEl.classList.toggle('active', p >= s.start && p < s.start + s.dur);
+    });
+  }
+
+  function render() {
+    const p = pos();
+    drawWave(p);
+    tCur.textContent = fmt(p);
+    const cur = sections.find(s => p >= s.start && p < s.start + s.dur) || sections[sections.length - 1];
+    secName.textContent = cur ? cur.label : '—';
+    if (playing && p >= total) stop(true);
+  }
+
+  function update() {
+    render();
+    if (playing) requestAnimationFrame(update);
+  }
+
+  // rAF stalls in hidden/occluded tabs — keep the clock honest with an interval
+  setInterval(() => { if (playing) render(); }, 250);
+
+  async function play() {
+    if (!ready) return;
+    if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
+    if (offset >= total) offset = 0;
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = rate();
+    source.connect(ctx.destination);
+    source.start(0, offset);
+    startedAt = ctx.currentTime;
+    playing = true;
+    iconPlay.style.display = 'none'; iconPause.style.display = '';
+    update();
+  }
+
+  function stop(ended = false) {
+    if (source) { try { source.stop(); } catch (e) {} source.disconnect(); source = null; }
+    offset = ended ? 0 : pos();
+    playing = false;
+    iconPlay.style.display = ''; iconPause.style.display = 'none';
+    if (ended) { drawWave(0); tCur.textContent = fmt(0); secName.textContent = sections[0].label; }
+  }
+
+  function seek(t) {
+    if (!ready) return;
+    const wasPlaying = playing;
+    if (playing) stop();
+    offset = Math.min(total - 0.05, Math.max(0, t));
+    if (wasPlaying) play(); else render();
+  }
+
+  playBtn.addEventListener('click', () => { if (!ready) return; playing ? stop() : play(); });
+  rateBtn.addEventListener('click', () => {
+    rateIdx = (rateIdx + 1) % RATES.length;
+    rateBtn.textContent = rate() + '×';
+    if (playing) { stop(); play(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && ready && e.target === document.body) { e.preventDefault(); playing ? stop() : play(); }
+  });
+
+  load().catch(err => {
+    playBtn.classList.remove('loading');
+    secName.textContent = 'ERROR';
+    pError.style.display = 'block';
+    pError.textContent = 'Could not load audio (' + err.message + '). Serve this folder over HTTP, e.g.:  python3 -m http.server';
+  });
+})();
+</script>
+</body>
+</html>
